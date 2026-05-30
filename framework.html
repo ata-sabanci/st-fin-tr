@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çerçeve — ST-Fin Geometrik Strateji</title>
+  <meta name="description" content="ICS koordinat sistemi, dondurulmuş çapalar ve beş üçgen türünün fiyatı geometrik olarak ölçmek için nasıl birlikte çalıştığını öğrenin.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="logo.webp" alt="Smart Trader AI"></a>
+    <div class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html" class="nav-cta">Erişim</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menü">☰</button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="framework.html">Çerçeve</a>
+  <a href="lenses.html">20 Lens</a>
+  <a href="strategy.html">Strateji</a>
+  <a href="ai.html">YZ Entegrasyonu</a>
+  <a href="pricing.html">Erişim</a>
+</div>
+
+<!-- ── Sayfa Başlığı ── -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="section-label fade-up">Nasıl Çalışır</div>
+    <h1 class="section-title fade-up d1" style="font-size:clamp(32px,5vw,52px);">Geometrik Çerçeve</h1>
+    <p class="section-desc fade-up d2">
+      Ham fiyat verisinden boyutsuz geometrik ölçümlere.
+      Açıları ve alanları herhangi bir sembol, zaman dilimi veya volatilite
+      rejimi arasında karşılaştırılabilir kılan üç yapı taşı.
+    </p>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- ── ICS ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="content-block observe">
+      <h2>📐 ICS — İzotropik Koordinat Sistemi</h2>
+      <p>
+        Bir ticaret grafiğinde zaman yatay, fiyat dikey hareket eder — ancak aynı birimi paylaşmazlar.
+        Aynı fiyat hareketi, yakınlaştırma, ölçeklendirme veya zaman dilimine bağlı olarak daha dik veya daha düz görünebilir.
+        Bu, ham görsel açıları tutarsız kılar.
+      </p>
+      <p>
+        ICS çerçevesi bunu her iki ekseni boyutsuz hale getirerek çözer:
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Dikey eksen:</strong> y = log(fiyat) / σ — burada σ, Yang-Zhang volatilite tahminidir<br>
+          <strong>Yatay eksen:</strong> x = bar / lookback — normalize edilmiş zaman yer değiştirmesi
+        </p>
+      </div>
+
+      <p>
+        Bu normalize edilmiş alanda, üçgen ölçümleri görsel olarak değil <em>matematiksel olarak</em> hesaplanır.
+        Fiyat yer değiştirmesi <code>dy</code>, zaman yer değiştirmesi <code>dx</code> olur,
+        açı <code>atan(dy/dx)</code>'ten, alan ise <code>0.5 × |dy| × |dx|</code>'ten gelir.
+      </p>
+      <p>
+        ICS üçgenlerini sıradan grafik çizimlerinden farklı kılan budur:
+        bunlar hesaplanmış yapılardır, görsel izlenimler değil.
+      </p>
+    </div>
+
+    <!-- ── İnteraktif Hesaplayıcı ── -->
+    <div class="demo-box observe" id="triangle-calc">
+      <h4>⚡ Canlı ICS Üçgen Hesaplayıcı</h4>
+      <p style="color:var(--text-3); font-size:14px; margin-bottom:20px;">
+        Açı, mesafe, alan ve ağırlık merkezinin gerçek zamanlı nasıl değiştiğini görmek için aşağıdaki değerleri ayarlayın.
+      </p>
+
+      <div class="demo-controls">
+        <div class="demo-control">
+          <label>Hedef Fiyat <span class="val" id="val-price">105</span></label>
+          <input type="range" id="calc-price" min="50" max="200" value="105" step="1">
+        </div>
+        <div class="demo-control">
+          <label>Çapa Fiyatı <span class="val" id="val-anchor">100</span></label>
+          <input type="range" id="calc-anchor" min="50" max="200" value="100" step="1">
+        </div>
+        <div class="demo-control">
+          <label>Çapadan İtibaren Bar <span class="val" id="val-bars">10</span></label>
+          <input type="range" id="calc-bars" min="1" max="100" value="10" step="1">
+        </div>
+        <div class="demo-control">
+          <label>Lookback <span class="val" id="val-lookback">23</span></label>
+          <input type="range" id="calc-lookback" min="5" max="100" value="23" step="1">
+        </div>
+        <div class="demo-control">
+          <label>Sigma (σ) <span class="val" id="val-sigma">0.02</span></label>
+          <input type="range" id="calc-sigma" min="0.005" max="0.1" value="0.02" step="0.001">
+        </div>
+      </div>
+
+      <div class="demo-output">
+        <div class="demo-metric">
+          <div class="label">θ Açı</div>
+          <div class="value" id="out-angle" style="color:var(--floor);">0°</div>
+        </div>
+        <div class="demo-metric">
+          <div class="label">dy Mesafe</div>
+          <div class="value" id="out-distance" style="color:var(--center);">0</div>
+        </div>
+        <div class="demo-metric">
+          <div class="label">A Alan</div>
+          <div class="value" id="out-area" style="color:var(--pin-up);">0</div>
+        </div>
+        <div class="demo-metric">
+          <div class="label">C̄ Ağ. Merkezi</div>
+          <div class="value" id="out-centroid" style="color:var(--pin-dn);">0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Dondurulmuş Çapalar ── -->
+<section class="section" style="background:var(--bg-1);">
+  <div class="section-inner">
+    <div class="content-block observe">
+      <h2>🧊 Dondurulmuş Çapalar — Sabit Referans</h2>
+      <p>
+        Herhangi bir üçgen ölçülebilmeden önce, modelin sabit bir başlangıç noktasına ihtiyacı vardır —
+        piyasa etrafında hareket ederken kımıldamayan bir nokta. Kararlı bir referans olmadan,
+        geometrik ölçümler her barda kayar.
+      </p>
+      <p>
+        Strateji bir lookback penceresini (varsayılan: 23 bar) tarar ve üç yapısal seviyeyi belirler:
+      </p>
+
+      <div class="card-grid" style="grid-template-columns:repeat(3, 1fr); margin:32px 0;">
+        <div class="card" style="text-align:center;">
+          <div style="color:var(--ceil); font-family:var(--font-display); font-size:28px; font-weight:700;">Tavan</div>
+          <p style="margin-top:8px;">Lookback penceresindeki En Yüksek Tepe</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="color:var(--center); font-family:var(--font-display); font-size:28px; font-weight:700;">Merkez</div>
+          <p style="margin-top:8px;">Geometrik ortalama √(HH × LL)</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="color:var(--floor); font-family:var(--font-display); font-size:28px; font-weight:700;">Taban</div>
+          <p style="margin-top:8px;">Lookback penceresindeki En Düşük Dip</p>
+        </div>
+      </div>
+
+      <p>
+        Bu seviyeler, taramanın tamamlandığı barda <strong>dondurulur</strong>.
+        O andan itibaren çapa sabit kalır. Kapanış tavanı aştığında
+        veya tabanın altına indiğinde, çapa sıfırlanır ve yeni bir döngü başlar.
+      </p>
+    </div>
+
+    <div class="snapshot observe">
+      <a href="https://www.tradingview.com/x/xGhtUsvi/" target="_blank">
+        <img src="https://s3.tradingview.com/snapshots/x/xGhtUsvi.png" alt="Dondurulmuş çapa seviyeleri" loading="lazy">
+      </a>
+      <div class="snapshot-caption">
+        Günlük grafikte dondurulmuş çapa seviyeleri. Tavan, Taban ve Merkez dondurma barında kilitlenir
+        ve sabit tutulur. Kapanış tavanı veya tabanı kırdığında, çapa sıfırlanır.
+      </div>
+    </div>
+
+    <div class="callout observe">
+      <p>
+        <strong>Neden 23?</strong> Varsayılan 23 lookback, tipik bir işlem ayı uzunluğuna yakın bir asal sayıdır,
+        ancak yaygın döngü uzunluklarıyla (5, 10, 14, 20, 21) doğrudan hizalı değildir.
+        Bu harmonik örtüşmeyi azaltır. Periyot tamamen ayarlanabilir.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Beş Üçgen Türü ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label observe">Beş Üçgen Türü</div>
+    <h2 class="section-title observe">Her Şekil Farklı Bir Şeyi Ölçer</h2>
+    <p class="section-desc observe">
+      Üç ana dik üçgen, fiyatı üst, orta ve alt referansa göre izler.
+      İki pin üçgeni, mumun gölge davranışını izole eder — üst ve alt fitil reddi.
+    </p>
+
+    <!-- Tavan -->
+    <div class="content-block observe" style="margin-top:48px;">
+      <h3 style="color:var(--ceil);">▲ Tavan — HH → High</h3>
+      <p>
+        Dondurulmuş en yüksek tepeyi mevcut barın yüksek değerine bağlar.
+        Piyasanın üst sınırının yapısal tavana göre nasıl davrandığını izler.
+        Yüksek değer dondurulmuş tavanın altında olduğunda, açı negatiftir — fiyat referansın altında sıkışmaktadır.
+      </p>
+      <div class="snapshot">
+        <a href="https://www.tradingview.com/x/Pf4Htf5J/" target="_blank">
+          <img src="https://s3.tradingview.com/snapshots/p/Pf4Htf5J.png" alt="Tavan üçgeni" loading="lazy">
+        </a>
+      </div>
+    </div>
+
+    <!-- Merkez -->
+    <div class="content-block observe">
+      <h3 style="color:var(--center);">◆ Merkez — Mid → Mid</h3>
+      <p>
+        Dondurulmuş geometrik ortalamayı mevcut barın geometrik ortalamasına (√(High × Low)) bağlar.
+        Genel yönsel eğilimi yakalar — fiyatın dondurulmuş aralığın üst yarısını mı alt yarısını mı tercih ettiğini.
+        Her iki uç nokta da oransal ağırlıklandırma için geometrik ortalama kullanır.
+      </p>
+      <div class="snapshot">
+        <a href="https://www.tradingview.com/x/NHaY5uip/" target="_blank">
+          <img src="https://s3.tradingview.com/snapshots/n/NHaY5uip.png" alt="Merkez üçgeni" loading="lazy">
+        </a>
+      </div>
+    </div>
+
+    <!-- Taban -->
+    <div class="content-block observe">
+      <h3 style="color:var(--floor);">▼ Taban — LL → Low</h3>
+      <p>
+        Dondurulmuş en düşük dibi mevcut barın düşük değerine bağlar.
+        Destek davranışını, alt sınıra yakın sıkışmayı veya yapısal dipten kademeli yükselişi izler.
+        Tavan üçgenini karşı yönden yansıtır.
+      </p>
+      <div class="snapshot">
+        <a href="https://www.tradingview.com/x/LnN26cBx/" target="_blank">
+          <img src="https://s3.tradingview.com/snapshots/l/LnN26cBx.png" alt="Taban üçgeni" loading="lazy">
+        </a>
+      </div>
+    </div>
+
+    <!-- Pin Üst -->
+    <div class="content-block observe">
+      <h3 style="color:var(--pin-up);">△ Pin Üst — HH → Üst Fitil</h3>
+      <p>
+        Üst fitili dondurulmuş tavana göre izole eder.
+        Üç köşe dik olmayan bir üçgen oluşturur: dondurulmuş HH (A), mevcut barın yüksek değeri (B)
+        ve gövde üstü (C). A'daki açı, fitilin tavandan bakıldığında ne kadar açıldığını yakalar
+        — nicelleştirilmiş reddetme davranışı.
+      </p>
+      <div class="snapshot">
+        <a href="https://www.tradingview.com/x/zf6C3E7w/" target="_blank">
+          <img src="https://s3.tradingview.com/snapshots/z/zf6C3E7w.png" alt="Pin Üst üçgeni" loading="lazy">
+        </a>
+      </div>
+    </div>
+
+    <!-- Pin Alt -->
+    <div class="content-block observe">
+      <h3 style="color:var(--pin-dn);">▽ Pin Alt — LL → Alt Fitil</h3>
+      <p>
+        Pin Üst'ü tabandan yansıtır. Alt fitil reddini ve alım absorpsiyonunu yakalar.
+        Alt fitil tabana yakın uzun olduğunda, geometri alt bölgeden ölçülebilir bir reddetme gösterir.
+      </p>
+      <div class="snapshot">
+        <a href="https://www.tradingview.com/x/Aw2CJI4q/" target="_blank">
+          <img src="https://s3.tradingview.com/snapshots/a/Aw2CJI4q.png" alt="Pin Alt üçgeni" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Dört Metrik ── -->
+<section class="section" style="background:var(--bg-1);">
+  <div class="section-inner">
+    <div class="section-label observe">Dört Metrik</div>
+    <h2 class="section-title observe">Her Üçgen Ne Üretir</h2>
+
+    <div class="card-grid" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));">
+      <div class="card observe">
+        <h3 style="color:#e8e8f0;">θ Açı</h3>
+        <p><strong>Hareketin dikliği.</strong> Fiyatın referansa göre ne kadar dik hareket ettiği, derece cinsinden. Pozitif = çapanın üstünde, negatif = altında. Zaman geçtikçe doğal olarak sıkışır.</p>
+      </div>
+      <div class="card observe">
+        <h3 style="color:#e8e8f0;">dy Mesafe</h3>
+        <p><strong>İşaretli yer değiştirme.</strong> Hedefin ICS alanında çapadan ne kadar uzaklaştığı. Sigma'ya bölündüğü için, sembol ne olursa olsun aynı değer aynı göreceli gerilmeyi temsil eder.</p>
+      </div>
+      <div class="card observe">
+        <h3 style="color:#e8e8f0;">A Alan</h3>
+        <p><strong>Birleşik yer değiştirme.</strong> Zaman ve fiyat boyutlarının çarpımı. İkisi de büyüdüğünde büyür. Genel ağırlığı değerlendirmek için kullanışlıdır — büyük alan, üçgenin önemli geometrik alan kapladığı anlamına gelir.</p>
+      </div>
+      <div class="card observe">
+        <h3 style="color:#e8e8f0;">C̄ Ağırlık Merkezi</h3>
+        <p><strong>Geometrik denge noktası.</strong> Üçgenin iç ağırlığının nerede yoğunlaştığı. Ağırlık merkezindeki kaymalar, açı veya mesafede görünür olmadan önce yapısal dengedeki değişiklikleri vurgulayabilir.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;" class="observe">
+      <a href="lenses.html" class="btn btn-primary">Tüm 20 Lensi Keşfet →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Alt Bilgi ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html">Fiyatlandırma</a>
+      <a href="https://www.tradingview.com/u/ata_sabanci/" target="_blank">TradingView</a>
+      <a href="https://x.com/sabanci_ata" target="_blank">X (Twitter)</a>
+    </div>
+    <p class="footer-copy">
+      © 2026 ST-Fin, ata_sabanci. Yatırım tavsiyesi değildir. Gözlemleyin. Karar verin. Sonuç sizindir.
+    </p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

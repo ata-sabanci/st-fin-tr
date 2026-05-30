@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strateji Sistemi — ST-Fin Geometrik Strateji</title>
+  <meta name="description" content="20 koşul slotu, çoğunluk tabanlı sinyal mantığı ve birleşik pozisyon yönetimi. Geometrik lensleri işlem kurallarına nasıl dönüştüreceğinizi öğrenin.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .slot-grid {
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(54px, 1fr));
+      gap:6px; margin:16px 0 24px;
+    }
+    .slot-toggle {
+      width:100%; aspect-ratio:1; border-radius:8px; border:1px solid var(--border);
+      background:var(--bg-3); font-family:var(--font-display); font-size:12px;
+      color:var(--text-3); cursor:pointer; transition:all .2s;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .slot-toggle:hover { border-color:rgba(255,255,255,0.25); }
+    .slot-toggle.on {
+      background:rgba(0,229,255,0.15); border-color:var(--center); color:var(--center);
+    }
+    .workflow-step {
+      display:flex; gap:20px; margin-bottom:32px; align-items:start;
+    }
+    .workflow-num {
+      flex-shrink:0; width:40px; height:40px; border-radius:10px;
+      background:rgba(0,229,255,0.1); border:1px solid rgba(0,229,255,0.2);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-display); font-size:16px; font-weight:700; color:var(--center);
+    }
+    .workflow-text h4 {
+      font-family:var(--font-display); font-size:16px; font-weight:700; margin-bottom:6px;
+    }
+    .workflow-text p { color:var(--text-2); font-size:15px; }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="logo.webp" alt="Smart Trader AI"></a>
+    <div class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html" class="nav-cta">Erişim</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menü">☰</button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="framework.html">Çerçeve</a>
+  <a href="lenses.html">20 Lens</a>
+  <a href="strategy.html">Strateji</a>
+  <a href="ai.html">YZ Entegrasyonu</a>
+  <a href="pricing.html">Erişim</a>
+</div>
+
+<!-- ── Başlık ── -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="section-label fade-up">Gözlemden Eyleme</div>
+    <h1 class="section-title fade-up d1" style="font-size:clamp(32px,5vw,52px);">Strateji Sistemi</h1>
+    <p class="section-desc fade-up d2">
+      Yirmi koşul slotu, çoğunluk tabanlı sinyal motoru ve birleşik pozisyon yönetimi.
+      Her parametre ayarlar panelinden erişilebilir — kod düzenleme gereksiz.
+    </p>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- ── Koşul Slotları ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="content-block observe">
+      <h2>⚡ Koşul Slotları</h2>
+      <p>
+        Strateji 20 bağımsız koşul slotu sağlar. Her slot, 20 geometrik lensten herhangi birini
+        izler ve mevcut değerinin belirlenen bir koşulu karşılayıp karşılamadığını test eder.
+        Her slotun beş yapılandırılabilir ayarı vardır:
+      </p>
+    </div>
+
+    <div class="card-grid observe" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); margin-bottom:40px;">
+      <div class="card">
+        <h3 style="color:var(--center); font-size:15px;">Değişken</h3>
+        <p style="font-size:14px;">Bu slotun hangi 20 lensten birini izleyeceği. OFF = slot hariç tutulur.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--pin-up); font-size:15px;">Koşul</h3>
+        <p style="font-size:14px;">Değerin nasıl değerlendirileceği: &gt;, &lt;, arasında, yukarı kesme, aşağı kesme</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--floor); font-size:15px;">Eşik</h3>
+        <p style="font-size:14px;">Test için sayısal seviye. Sürekli — herhangi bir değer, önceden tanımlı bir liste değil.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--pin-dn); font-size:15px;">Uygulama Alanı</h3>
+        <p style="font-size:14px;">Long giriş, Short giriş, Her iki giriş, Long çıkış, Short çıkış, Her iki çıkış veya Tümü.</p>
+      </div>
+    </div>
+
+    <div class="callout observe">
+      <p>
+        <strong>Slot başına 700 konfigürasyon.</strong> 20 değişken × 5 koşul × 7 taraf = tek bir aktif slottan 700
+        yapısal konfigürasyon. Bu sayı bu çerçeveye özgüdür —
+        geometriden gelir, bir ders kitabı formülünden değil.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Kombinasyonel Sayaç ── -->
+<section class="section" style="background:var(--bg-1);">
+  <div class="section-inner">
+    <div class="content-block observe">
+      <h2>📈 Kombinasyonel Gerçeklik</h2>
+      <p>
+        Konfigürasyon alanı hızla büyür. Her ek aktif slot olasılıkları çarpar.
+        Kendiniz deneyin:
+      </p>
+    </div>
+
+    <div class="demo-box observe" id="combo-counter">
+      <h4>⚡ Kombinasyonel Sayaç</h4>
+
+      <div class="demo-controls">
+        <div class="demo-control">
+          <label>Aktif Slotlar <span class="val" id="val-combo-slots">2</span></label>
+          <input type="range" id="combo-slots" min="1" max="5" value="2" step="1">
+        </div>
+      </div>
+
+      <div class="demo-output" style="grid-template-columns:1fr;">
+        <div class="demo-metric">
+          <div class="label">Yapısal Kombinasyonlar</div>
+          <div class="value" id="combo-result" style="color:var(--center); font-size:28px;">245.350</div>
+        </div>
+      </div>
+
+      <p style="color:var(--text-3); font-size:13px; margin-top:16px; text-align:center;">
+        Eşik ayarından önce — her konfigürasyon sürekli bir değer aralığına dallanır
+      </p>
+    </div>
+
+    <div class="card-grid observe" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+      <div class="card" style="text-align:center;">
+        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--center);">1 slot</div>
+        <p style="font-size:14px; margin-top:4px;">700</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--center);">2 slot</div>
+        <p style="font-size:14px; margin-top:4px;">245.350</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--center);">3 slot</div>
+        <p style="font-size:14px; margin-top:4px;">57.411.900</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--center);">5 slot</div>
+        <p style="font-size:14px; margin-top:4px;">1,4 trilyon</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Çoğunluk Mantığı ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="content-block observe">
+      <h2>⚙️ Çoğunluk Mantığı</h2>
+      <p>
+        Tek bir ayar — <strong>Gereken minimum slot</strong> — bir sinyal oluşmadan önce kaç aktif slotun
+        koşulunu geçmesi gerektiğini kontrol eder. Bu esnek bir yelpaze oluşturur:
+      </p>
+    </div>
+
+    <div class="card-grid observe" style="grid-template-columns:repeat(3, 1fr); margin-bottom:40px;">
+      <div class="card" style="text-align:center;">
+        <h3 style="color:var(--floor);">Min = 1</h3>
+        <p style="font-size:14px;">VEYA mantığı — tek bir slot yeterli. En müsamahakar, en fazla sinyal.</p>
+      </div>
+      <div class="card" style="text-align:center; border-color:var(--center);">
+        <h3 style="color:var(--center);">Min = 3/5</h3>
+        <p style="font-size:14px;">Çoğunluk — çoğunluk uymalı. Dengeli filtreleme.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <h3 style="color:var(--ceil);">Min = Tümü</h3>
+        <p style="font-size:14px;">VE mantığı — her slot uymalı. En kısıtlayıcı, en az sinyal.</p>
+      </div>
+    </div>
+
+    <div class="callout observe">
+      <p>
+        <strong>Çatışma koruması:</strong> Aynı barda hem Long hem Short giriş çoğunluğu karşılanırsa,
+        hiçbir işlem gerçekleştirilmez. Piyasa kararsızlığı, yönlü sinyal değil.
+      </p>
+    </div>
+
+    <div class="content-block observe" style="margin-top:40px;">
+      <h3 style="color:var(--text-1);">Sinyal Modları</h3>
+      <p>
+        <strong>Kapanış modu:</strong> Hesaplamalar önceki barın onaylanmış verilerini kullanır. Sinyaller
+        ancak bir bar tamamlandığında görünür — gördüğünüz kesindir. Geriye dönük test için önerilir.
+      </p>
+      <p>
+        <strong>Canlı mod:</strong> Hesaplamalar mevcut bar oluşurken gerçek zamanlı güncellenir. Daha hızlıdır,
+        ancak sinyaller bar kapanmadan önce kayabilir.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Pozisyon Yönetimi ── -->
+<section class="section" style="background:var(--bg-1);">
+  <div class="section-inner">
+    <div class="content-block observe">
+      <h2>🛡️ Pozisyon Yönetimi</h2>
+      <p>Açık pozisyonları yönetmek için üç bağımsız araç. Her biri ayrı ayrı etkinleştirilebilir ve üçü de eşzamanlı çalışabilir.</p>
+    </div>
+
+    <div class="card-grid observe">
+      <div class="card">
+        <h3 style="color:var(--ceil);">Sabit Zarar Durdur</h3>
+        <p>Girişin altında (long) veya üstünde (short) yüzdelik. Sinyal barının kapanışından değil, gerçek ortalama giriş fiyatından hesaplanır.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--floor);">Sabit Kâr Al</h3>
+        <p>Girişin üstünde (long) veya altında (short) yüzdelik. Gerçek dolum fiyatından aynı hesaplama. Hangi seviye önce vurulursa pozisyonu kapatır.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--center);">Takip Eden Stop</h3>
+        <p>Girişten bu yana en iyi fiyatı izler. Long: en yüksek tepeyi takip eder, zirveden trail% altında durur. Short: en düşük dibi takip eder, çukurdan trail% üstünde durur. Yalnızca lehinize hareket eder.</p>
+      </div>
+    </div>
+
+    <div class="callout observe" style="margin-top:32px;">
+      <p>
+        <strong>Birleşik çıkış:</strong> Hem sabit zarar durdur hem de takip eden stop aktif olduğunda, strateji
+        otomatik olarak en koruyucu seviyeyi seçer. Her zaman tek bir çıkış emri sürdürülür.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Örnek Konfigürasyon ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="content-block observe">
+      <h2>📋 Örnek: İki Slotlu Konfigürasyon</h2>
+      <p>BTCUSD 1 saatlik grafikte yalnızca görsel gözlemle oluşturulmuş gerçek bir konfigürasyon — optimizasyon uygulanmadı.</p>
+    </div>
+
+    <div class="demo-box observe">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px;">
+        <div>
+          <h4 style="color:var(--pin-up); margin-bottom:12px;">Slot 1</h4>
+          <p style="font-size:14px; color:var(--text-2);">
+            Değişken: PnU Açı<br>
+            Koşul: yukarı kesme &gt; 50<br>
+            Uygulama: Short giriş
+          </p>
+        </div>
+        <div>
+          <h4 style="color:var(--pin-dn); margin-bottom:12px;">Slot 2</h4>
+          <p style="font-size:14px; color:var(--text-2);">
+            Değişken: PnD Açı<br>
+            Koşul: aşağı kesme &lt; -150<br>
+            Uygulama: Short çıkış
+          </p>
+        </div>
+      </div>
+
+      <p style="font-size:14px; color:var(--text-3);">
+        Min slot: 1 · Kâr al: %4 · Zarar durdur yok · Sinyal modu: Kapanış · Lookback: 23
+      </p>
+    </div>
+
+    <div class="card-grid observe" style="grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));">
+      <div class="card" style="text-align:center;">
+        <div style="font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--floor);">107</div>
+        <p style="font-size:13px;">İşlem</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--floor);">%70,09</div>
+        <p style="font-size:13px;">Kazanma Oranı</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--ceil);">-%23,85</div>
+        <p style="font-size:13px;">Toplam PnL</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--pin-up);">0,658</div>
+        <p style="font-size:13px;">Kâr Faktörü</p>
+      </div>
+    </div>
+
+    <div class="snapshot observe">
+      <a href="https://www.tradingview.com/x/JWUuYxeI/" target="_blank">
+        <img src="https://s3.tradingview.com/snapshots/j/JWUuYxeI.png" alt="Örnek konfigürasyon sonuçları" loading="lazy">
+      </a>
+      <div class="snapshot-caption">
+        %70 kazanma oranı, geometrik gözlemin tekrarlayan bir kalıp yakaladığını gösterir.
+        Negatif PnL, zarar durdur olmadan kaybeden işlemlerin sınırlandırılmış kazananları bastırdığını gösterir.
+        Sinyal kalıbı buldu — pozisyon yönetimi yineleme gerektirir.
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;" class="observe">
+      <a href="ai.html" class="btn btn-primary">Daha Hızlı Keşif İçin YZ Kullan →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Alt Bilgi ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html">Fiyatlandırma</a>
+      <a href="https://www.tradingview.com/u/ata_sabanci/" target="_blank">TradingView</a>
+      <a href="https://x.com/sabanci_ata" target="_blank">X (Twitter)</a>
+    </div>
+    <p class="footer-copy">© 2026 ST-Fin, ata_sabanci. Yatırım tavsiyesi değildir. Gözlemleyin. Karar verin. Sonuç sizindir.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

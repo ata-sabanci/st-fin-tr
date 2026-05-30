@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20 Geometrik Lens — ST-Fin Strateji</title>
+  <meta name="description" content="Tüm 20 geometrik lensi keşfedin: beş ICS üçgeninin her biri için açı, mesafe, alan ve ağırlık merkezi.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .lens-detail { margin-bottom:64px; scroll-margin-top:80px; }
+    .lens-detail h3 { display:flex; align-items:center; gap:12px; }
+    .lens-detail .num {
+      font-family:var(--font-display); font-size:12px; font-weight:700;
+      background:rgba(255,255,255,0.06); border:1px solid var(--border);
+      border-radius:6px; padding:2px 10px; color:var(--text-3);
+    }
+    .lens-filter { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:40px; }
+    .filter-btn {
+      font-family:var(--font-display); font-size:13px; font-weight:600;
+      padding:8px 18px; border-radius:8px; border:1px solid var(--border);
+      background:transparent; color:var(--text-3); cursor:pointer; transition:all .2s;
+    }
+    .filter-btn:hover { color:var(--text-1); border-color:rgba(255,255,255,0.2); }
+    .filter-btn.active { border-color:var(--center); color:var(--center); background:rgba(0,229,255,0.06); }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="logo.webp" alt="Smart Trader AI"></a>
+    <div class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html" class="nav-cta">Erişim</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menü">☰</button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="framework.html">Çerçeve</a>
+  <a href="lenses.html">20 Lens</a>
+  <a href="strategy.html">Strateji</a>
+  <a href="ai.html">YZ Entegrasyonu</a>
+  <a href="pricing.html">Erişim</a>
+</div>
+
+<!-- ── Başlık ── -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="section-label fade-up">Gözlem</div>
+    <h1 class="section-title fade-up d1" style="font-size:clamp(32px,5vw,52px);">20 Geometrik Lens</h1>
+    <p class="section-desc fade-up d2">
+      Beş üçgene uygulanan dört metrik. Her lens, doğrudan çizilen ham, filtrelenmemiş bir ölçümdür
+      — yumuşatma yok, yeniden şekillendirme yok. Gördüğünüz, üçgenin ürettiğidir.
+    </p>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<section class="section">
+  <div class="section-inner">
+
+    <!-- ── Hızlı Nav ── -->
+    <div class="lens-filter observe">
+      <a href="#ceiling-lenses" class="filter-btn" style="border-color:rgba(239,83,80,0.4); color:var(--ceil);">▲ Tavan</a>
+      <a href="#center-lenses" class="filter-btn" style="border-color:rgba(0,229,255,0.4); color:var(--center);">◆ Merkez</a>
+      <a href="#floor-lenses" class="filter-btn" style="border-color:rgba(38,166,154,0.4); color:var(--floor);">▼ Taban</a>
+      <a href="#pnu-lenses" class="filter-btn" style="border-color:rgba(255,152,0,0.4); color:var(--pin-up);">△ Pin Üst</a>
+      <a href="#pnd-lenses" class="filter-btn" style="border-color:rgba(171,71,188,0.4); color:var(--pin-dn);">▽ Pin Alt</a>
+    </div>
+
+    <!-- ═══ TAVAN LENSLERİ ═══ -->
+    <div id="ceiling-lenses" style="scroll-margin-top:80px;">
+      <h2 class="observe" style="color:var(--ceil); font-family:var(--font-display); font-size:24px; margin-bottom:32px;">▲ Tavan Lensleri</h2>
+
+      <div class="lens-detail observe" id="lens-1">
+        <h3><span class="num">01</span> <span style="color:var(--ceil);">Tavan Açısı</span></h3>
+        <p>Dondurulmuş tavan ile mevcut barın yüksek değeri arasındaki ICS açısını izler. Yüksek değer tavanın altında olduğunda negatiftir. Okuma, aralığının sınırına ulaştığında, fiyat davranışında belirgin değişiklikler takip etme eğilimindedir.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/oPMjW3id/" target="_blank"><img src="https://s3.tradingview.com/snapshots/o/oPMjW3id.png" alt="Tavan Açısı" loading="lazy"></a>
+          <div class="snapshot-caption">SOLUSD günlük grafiğinde Tavan Açısı. Açı negatif aralıkta hareket eder. Sınıra ulaştığında, fiyat davranışı işaretli noktalarda değişir.</div>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-2">
+        <h3><span class="num">02</span> <span style="color:var(--ceil);">Tavan Mesafesi</span></h3>
+        <p>ICS alanında dondurulmuş tavan ile mevcut yüksek değer arasındaki işaretli yer değiştirme. Yüksek değer tavanın altında olduğunda negatif, yüksek değer tavan seviyesine yaklaştığında sıfıra yaklaşır.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/4Exb3d4E/" target="_blank"><img src="https://s3.tradingview.com/snapshots/4/4Exb3d4E.png" alt="Tavan Mesafesi" loading="lazy"></a>
+          <div class="snapshot-caption">AAPL günlük grafiğinde Tavan Mesafesi. Sınır uç noktaları, fiyat davranışındaki görünür kaymalarla örtüşür.</div>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-3">
+        <h3><span class="num">03</span> <span style="color:var(--ceil);">Tavan Alanı</span></h3>
+        <p>Zaman ve fiyat yer değiştirmesini tek bir negatif olmayan okumada birleştirir. Üçgen her iki boyutta da büyüdüğünde genişler, dikey yer değiştirme yatay uzanmadan daha hızlı daraldığında daralır.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/MRgXSjcF/" target="_blank"><img src="https://s3.tradingview.com/snapshots/m/MRgXSjcF.png" alt="Tavan Alanı" loading="lazy"></a>
+          <div class="snapshot-caption">Günlük grafikte Tavan Alanı. Alan kademeli olarak büyür ve dikey yer değiştirme daraldığında daralır.</div>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-4">
+        <h3><span class="num">04</span> <span style="color:var(--ceil);">Tavan Ağırlık Merkezi</span></h3>
+        <p>Tavan üçgeninin geometrik denge noktası. Ağırlık merkezindeki kaymalar genellikle görünür fiyat dönüşlerini önceler. Aynı sayısal seviye farklı sonuçlar üretebilir — bağlamın önemini gösterir.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/zYMmvcdi/" target="_blank"><img src="https://s3.tradingview.com/snapshots/z/zYMmvcdi.png" alt="Tavan Ağırlık Merkezi" loading="lazy"></a>
+          <div class="snapshot-caption">İki ayrı noktada sıfıra ulaşan Tavan Ağırlık Merkezi — aynı seviyeden farklı sonuçlar.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:48px 0;"></div>
+
+    <!-- ═══ MERKEZ LENSLERİ ═══ -->
+    <div id="center-lenses" style="scroll-margin-top:80px;">
+      <h2 class="observe" style="color:var(--center); font-family:var(--font-display); font-size:24px; margin-bottom:32px;">◆ Merkez Lensleri</h2>
+
+      <div class="lens-detail observe" id="lens-5">
+        <h3><span class="num">05</span> <span style="color:var(--center);">Merkez Açısı</span></h3>
+        <p>Dondurulmuş merkez ile mevcut barın orta noktası arasındaki açıyı ölçer. Orta nokta yapısal merkezin üstüne veya altına geçerken sıfır çizgisini keser. Aralığının üst sınırına ulaştığında, belirgin fiyat kaymaları takip etme eğilimindedir.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/K5k0Zdnt/" target="_blank"><img src="https://s3.tradingview.com/snapshots/k/K5k0Zdnt.png" alt="Merkez Açısı" loading="lazy"></a>
+          <div class="snapshot-caption">Sıfırı geçen ve aralığının üst sınırına ulaşan Merkez Açısı.</div>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-6">
+        <h3><span class="num">06</span> <span style="color:var(--center);">Merkez Mesafesi</span></h3>
+        <p>Dondurulmuş merkezden mevcut orta noktaya olan işaretli yer değiştirme. Orta noktanın merkezden ne kadar gerildiğini gösterir.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/q8KIAynL/" target="_blank"><img src="https://s3.tradingview.com/snapshots/q/q8KIAynL.png" alt="Merkez Mesafesi" loading="lazy"></a>
+          <div class="snapshot-caption">Merkez Mesafesi (cyan) ve Tavan Mesafesi (kırmızı) birlikte okunuyor — her iki çapadan eşzamanlı yer değiştirme.</div>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-7">
+        <h3><span class="num">07</span> <span style="color:var(--center);">Merkez Alanı</span></h3>
+        <p>Merkez üçgeninin geometrik ayak izi. Hareket geliştikçe genişler, zirve yapar, sonra daralır — mevcut yapının ağırlığını ve olgunluğunu izler.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/lt97G4bM/" target="_blank"><img src="https://s3.tradingview.com/snapshots/l/lt97G4bM.png" alt="Merkez Alanı" loading="lazy"></a>
+          <div class="snapshot-caption">Daralma öncesi zirveye ulaşan Merkez Alanı. Yön değişiklikleri fiyat kaymalarıyla örtüşür.</div>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-8">
+        <h3><span class="num">08</span> <span style="color:var(--center);">Merkez Ağırlık Merkezi</span></h3>
+        <p>Merkez üçgeninin dengesinin nerede yoğunlaştığını izler. Döngüler içinde kararlı kalır, çapa sıfırlamalarında keskin düşüşler yapar — yumuşatılmış sinyaller değil, ham ağırlık merkezi değişiklikleri.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/TUQY7sDr/" target="_blank"><img src="https://s3.tradingview.com/snapshots/t/TUQY7sDr.png" alt="Merkez Ağırlık Merkezi" loading="lazy"></a>
+          <div class="snapshot-caption">Merkez Ağırlık Merkezi — döngüler içinde kararlı, çapa sıfırlamalarında keskin düşüşler.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:48px 0;"></div>
+
+    <!-- ═══ TABAN LENSLERİ ═══ -->
+    <div id="floor-lenses" style="scroll-margin-top:80px;">
+      <h2 class="observe" style="color:var(--floor); font-family:var(--font-display); font-size:24px; margin-bottom:32px;">▼ Taban Lensleri</h2>
+
+      <div class="lens-detail observe" id="lens-9">
+        <h3><span class="num">09</span> <span style="color:var(--floor);">Taban Açısı</span></h3>
+        <p>Dondurulmuş taban ile mevcut barın düşük değeri arasındaki eğim. Fiyat tabanın üstünde kaldığında pozitif kalır. Keskin düşüşler çapa sıfırlamalarını işaret eder, sıradan düşüş sinyallerini değil.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/1jLD3qbg/" target="_blank"><img src="https://s3.tradingview.com/snapshots/1/1jLD3qbg.png" alt="Taban Açısı" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-10">
+        <h3><span class="num">10</span> <span style="color:var(--floor);">Taban Mesafesi</span></h3>
+        <p>Dondurulmuş tabandan saf dikey ayrım, zaman eğim bileşenini kaldırır. Alt taraf fiyat ilişkisine daha doğrudan bağlıdır.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/L1ea8ywt/" target="_blank"><img src="https://s3.tradingview.com/snapshots/l/L1ea8ywt.png" alt="Taban Mesafesi" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-11">
+        <h3><span class="num">11</span> <span style="color:var(--floor);">Taban Alanı</span></h3>
+        <p>Taban tarafından geometrik ayak izi. Geometrik ağırlığın bir tarafta mı yoksa her iki tarafta mı eşzamanlı oluştuğunu görmek için Tavan Alanı ile birlikte okuyun.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/r0DoJBkC/" target="_blank"><img src="https://s3.tradingview.com/snapshots/r/r0DoJBkC.png" alt="Taban Alanı" loading="lazy"></a>
+          <div class="snapshot-caption">Taban Alanı (cyan) ve Tavan Alanı (kırmızı) paralel genişleme — her iki tarafta geometrik ağırlık.</div>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-12">
+        <h3><span class="num">12</span> <span style="color:var(--floor);">Taban Ağırlık Merkezi</span></h3>
+        <p>Taban üçgeninin denge noktası. Dengenin tüm yapı boyunca nasıl dağıldığını görmek için Merkez ve Tavan ağırlık merkezleriyle birlikte okuyun.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/JJ7jPVvd/" target="_blank"><img src="https://s3.tradingview.com/snapshots/j/JJ7jPVvd.png" alt="Taban Ağırlık Merkezi" loading="lazy"></a>
+          <div class="snapshot-caption">Üç ağırlık merkezi — Taban, Merkez, Tavan — sıkıca kümelenmiş ve genel olarak paralel. Düşüşler çapa sıfırlamalarını işaret eder.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:48px 0;"></div>
+
+    <!-- ═══ PİN ÜST LENSLERİ ═══ -->
+    <div id="pnu-lenses" style="scroll-margin-top:80px;">
+      <h2 class="observe" style="color:var(--pin-up); font-family:var(--font-display); font-size:24px; margin-bottom:32px;">△ Pin Üst Lensleri</h2>
+
+      <div class="lens-detail observe" id="lens-13">
+        <h3><span class="num">13</span> <span style="color:var(--pin-up);">Pin Üst Açısı</span></h3>
+        <p>Nabız benzeri davranış — çoğu zaman sıfıra yakın düz, geometrik olarak anlamlı üst fitillere sahip barlarda keskin sıçrama. Ana lenslerden farklı olarak, bu olay güdümlüdür.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/4HQUXKin/" target="_blank"><img src="https://s3.tradingview.com/snapshots/4/4HQUXKin.png" alt="Pin Üst Açısı" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-14">
+        <h3><span class="num">14</span> <span style="color:var(--pin-up);">Pin Üst Mesafesi</span></h3>
+        <p>Üst fitilin ICS-normalize edilmiş uzunluğu. Zamanının çoğunu sıfıra yakın düşük bir aralıkta geçirir. Üst bölgeye nadir saplamalar, belirgin uzun üst gölgelere sahip mumları işaret eder.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/ivFJC2Om/" target="_blank"><img src="https://s3.tradingview.com/snapshots/i/ivFJC2Om.png" alt="Pin Üst Mesafesi" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-15">
+        <h3><span class="num">15</span> <span style="color:var(--pin-up);">Pin Üst Alanı</span></h3>
+        <p>Bu okuma uzun bir süre sıfıra yakın düz kaldığında, bar bar anlamlı bir üst gölge üretilmiyor demektir. Bu süregelen sessizlik — üst fitil reddinin yokluğu — genellikle temiz bir yönlü hareketle eş zamanlı olur.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/FuW3nW6V/" target="_blank"><img src="https://s3.tradingview.com/snapshots/f/FuW3nW6V.png" alt="Pin Üst Alanı" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-16">
+        <h3><span class="num">16</span> <span style="color:var(--pin-up);">Pin Üst Ağırlık Merkezi</span></h3>
+        <p>Süregelen hareketler sırasında düz kalır, fitil geometrisinin değiştiği barlarda kısa nabızlarla — bir trend boyunca potansiyel ilgi noktaları.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/jlOga5nf/" target="_blank"><img src="https://s3.tradingview.com/snapshots/j/jlOga5nf.png" alt="Pin Üst Ağırlık Merkezi" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:48px 0;"></div>
+
+    <!-- ═══ PİN ALT LENSLERİ ═══ -->
+    <div id="pnd-lenses" style="scroll-margin-top:80px;">
+      <h2 class="observe" style="color:var(--pin-dn); font-family:var(--font-display); font-size:24px; margin-bottom:32px;">▽ Pin Alt Lensleri</h2>
+
+      <div class="lens-detail observe" id="lens-17">
+        <h3><span class="num">17</span> <span style="color:var(--pin-dn);">Pin Alt Açısı</span></h3>
+        <p>Nadir derin negatif sıçramalar — -80 ila -90 dereceye ulaşan — geometrik olarak nadir alt fitil olaylarını işaret eder. On sekiz ayda yalnızca birkaç böyle sıçrama görülür.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/QflCQJNz/" target="_blank"><img src="https://s3.tradingview.com/snapshots/q/QflCQJNz.png" alt="Pin Alt Açısı" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-18">
+        <h3><span class="num">18</span> <span style="color:var(--pin-dn);">Pin Alt Mesafesi</span></h3>
+        <p>Sürekli salınım — bar bar alt fitil uzunluklarının normal ritmi. Olağan sınırın altına kırılan aykırı düşüşler, anormal uzun alt gölgeleri işaret eder.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/cFonGGk7/" target="_blank"><img src="https://s3.tradingview.com/snapshots/c/cFonGGk7.png" alt="Pin Alt Mesafesi" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-19">
+        <h3><span class="num">19</span> <span style="color:var(--pin-dn);">Pin Alt Alanı</span></h3>
+        <p>Anlamını esas olarak kombinasyondan alır. Taban Alanı Pin Alt Alanına yakınsadığında, yapı tabanın yanında sıkışmıştır — genellikle görünür kaymalarla örtüşen bir yakınsama.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/IIYXkkcl/" target="_blank"><img src="https://s3.tradingview.com/snapshots/i/IIYXkkcl.png" alt="Pin Alt Alanı" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="lens-detail observe" id="lens-20">
+        <h3><span class="num">20</span> <span style="color:var(--pin-dn);">Pin Alt Ağırlık Merkezi</span></h3>
+        <p>Her keskin nabız, fiyat grafiğindeki ayrık bir sıçramayla örtüşür. Nabızların sırası, piyasanın ilerleme ritmini adım adım izler — piyasanın kendi kadansının geometrik aynası.</p>
+        <div class="snapshot">
+          <a href="https://www.tradingview.com/x/bwzjFSBT/" target="_blank"><img src="https://s3.tradingview.com/snapshots/b/bwzjFSBT.png" alt="Pin Alt Ağırlık Merkezi" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout observe" style="margin-top:48px;">
+      <p>
+        <strong>Lensleri birlikte okumak</strong> ikinci bir gözlem katmanı ekler.
+        Tek bir lens, tek bir geometrik ilişkiyi tanımlar. İki veya daha fazla lens aynı panoya
+        yerleştirildiğinde, etkileşimleri — yakınsama, ıraksama, kesişme — tek bir lensin
+        kendi başına gösteremediği kalıpları ortaya çıkarır. Aynı ham veri, ilişkiler kümesi olarak gözlemlenir.
+      </p>
+    </div>
+
+    <div class="snapshot observe">
+      <a href="https://www.tradingview.com/x/QbJnTpzl/" target="_blank"><img src="https://s3.tradingview.com/snapshots/q/QbJnTpzl.png" alt="Birleşik lensler" loading="lazy"></a>
+      <div class="snapshot-caption">Tavan Açısı (kırmızı) ve Merkez Açısı (cyan) birlikte okunuyor — yakınsama noktaları fiyat kaymalarıyla örtüşür.</div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;" class="observe">
+      <a href="strategy.html" class="btn btn-primary">Lensleri Kurallara Dönüştür →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Alt Bilgi ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html">Fiyatlandırma</a>
+      <a href="https://www.tradingview.com/u/ata_sabanci/" target="_blank">TradingView</a>
+      <a href="https://x.com/sabanci_ata" target="_blank">X (Twitter)</a>
+    </div>
+    <p class="footer-copy">© 2026 ST-Fin, ata_sabanci. Yatırım tavsiyesi değildir. Gözlemleyin. Karar verin. Sonuç sizindir.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

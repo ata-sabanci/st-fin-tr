@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ST-Fin — Yapay Zeka Destekli Geometrik Strateji | TradingView</title>
+  <meta name="description" content="Piyasaları geometri ile ölçün. 20 geometrik lens, 5 üçgen, ICS normalizasyonu. Yapay zeka destekli keşif için tasarlanmış bir TradingView stratejisi.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .tri-canvas { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+    .tri-shape {
+      position:absolute; width:0; height:0; opacity:0.035;
+      border-left: 60px solid transparent; border-right: 60px solid transparent;
+    }
+    .tri-shape.t1 { border-bottom:100px solid var(--ceil); top:15%; left:10%; transform:rotate(15deg); }
+    .tri-shape.t2 { border-bottom:80px solid var(--center); top:30%; right:15%; transform:rotate(-20deg); }
+    .tri-shape.t3 { border-bottom:120px solid var(--floor); bottom:20%; left:30%; transform:rotate(5deg); }
+    .tri-shape.t4 { border-bottom:70px solid var(--pin-up); top:60%; right:8%; transform:rotate(35deg); }
+    .tri-shape.t5 { border-bottom:90px solid var(--pin-dn); bottom:10%; right:40%; transform:rotate(-10deg); }
+
+    .feature-icon-row {
+      display:flex; gap:16px; margin-bottom:40px; flex-wrap:wrap;
+    }
+    .feature-icon-item {
+      display:flex; align-items:center; gap:8px; font-family:var(--font-display);
+      font-size:14px; color:var(--text-2); font-weight:500;
+    }
+    .feature-icon-item .dot {
+      width:10px; height:10px; border-radius:50%; flex-shrink:0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigasyon ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="logo.webp" alt="Smart Trader AI"></a>
+    <div class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html" class="nav-cta">Erişim</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menü">☰</button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="framework.html">Çerçeve</a>
+  <a href="lenses.html">20 Lens</a>
+  <a href="strategy.html">Strateji</a>
+  <a href="ai.html">YZ Entegrasyonu</a>
+  <a href="pricing.html">Erişim</a>
+</div>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="tri-canvas">
+    <div class="tri-shape t1"></div>
+    <div class="tri-shape t2"></div>
+    <div class="tri-shape t3"></div>
+    <div class="tri-shape t4"></div>
+    <div class="tri-shape t5"></div>
+  </div>
+  <div class="hero-inner">
+    <img src="logo.webp" alt="Smart Trader AI — Geometrik Strateji" class="hero-logo fade-up">
+    <div class="hero-badge fade-up d1">△ TradingView Stratejisi · Pine Script v6</div>
+    <h1 class="fade-up d2">
+      Piyasaları<br><span class="accent">Geometri</span> ile Ölçün
+    </h1>
+    <p class="subtitle fade-up d3">
+      Beş üçgen. Dört metrik. Yirmi geometrik lens.
+      Fiyatı yapılandırılmış ölçüme dönüştüren,
+      yapay zeka destekli keşif için tasarlanmış bir TradingView stratejisi.
+    </p>
+
+    <div class="feature-icon-row fade-up d4">
+      <div class="feature-icon-item"><div class="dot" style="background:var(--ceil)"></div> Tavan</div>
+      <div class="feature-icon-item"><div class="dot" style="background:var(--center)"></div> Merkez</div>
+      <div class="feature-icon-item"><div class="dot" style="background:var(--floor)"></div> Taban</div>
+      <div class="feature-icon-item"><div class="dot" style="background:var(--pin-up)"></div> Pin Üst</div>
+      <div class="feature-icon-item"><div class="dot" style="background:var(--pin-dn)"></div> Pin Alt</div>
+    </div>
+
+    <div class="hero-btns fade-up d5">
+      <a href="pricing.html" class="btn btn-primary">Erişim Sağla →</a>
+      <a href="framework.html" class="btn btn-outline">Nasıl Çalışır?</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── İstatistikler ── -->
+<section class="section" style="padding-top:40px; padding-bottom:40px;">
+  <div class="section-inner">
+    <div class="stats">
+      <div class="stat observe">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Üçgen Türü</div>
+      </div>
+      <div class="stat observe">
+        <div class="stat-num">20</div>
+        <div class="stat-label">Geometrik Lens</div>
+      </div>
+      <div class="stat observe">
+        <div class="stat-num">10<sup style="font-size:20px;">39</sup></div>
+        <div class="stat-label">Konfigürasyon Alanı</div>
+      </div>
+      <div class="stat observe">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Kod Düzenleme Gereksinimi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── ST-Fin Nedir ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label observe">Fikir</div>
+    <h2 class="section-title observe">Ya fiyat hareketi geometri ile ölçülebilseydi?</h2>
+    <p class="section-desc observe">
+      Fiyatı tek bir çizgi olarak görmek yerine, ST-Fin piyasa davranışını
+      üçgensel ölçümlerle inceler: açı, mesafe, alan ve ağırlık merkezi. Üçgen dekoratif değildir
+      — fiyat hareketini test edilebilir, ayarlanabilir ve keşfedilebilir
+      geometrik ilişkilere dönüştüren yapılandırılmış bir ölçüm yöntemidir.
+    </p>
+
+    <div class="snapshot observe">
+      <a href="https://www.tradingview.com/x/GjVeYplj/" target="_blank">
+        <img src="https://s3.tradingview.com/snapshots/g/GjVeYplj.png" alt="Grafikte beş üçgen türü" loading="lazy">
+      </a>
+      <div class="snapshot-caption">
+        Günlük grafikte çizilen beş üçgen türü. Her biri dondurulmuş bir referans seviyesini
+        mevcut mumun belirli bir noktasına bağlar ve dört bağımsız geometrik metrik üretir.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Temel Kavramlar ── -->
+<section class="section" style="background: var(--bg-1);">
+  <div class="section-inner">
+    <div class="section-label observe">Temel Mimari</div>
+    <h2 class="section-title observe">Nasıl Çalışır — Üç Adımda</h2>
+
+    <div class="card-grid">
+      <div class="card card-center observe">
+        <div class="card-icon">📐</div>
+        <h3>1. ICS Normalizasyonu</h3>
+        <p>
+          Her iki grafik ekseni boyutsuz hale getirilir.
+          Dikey: log(fiyat) / σ (Yang-Zhang volatilite).
+          Yatay: bar / lookback.
+          Bu, açıları ve alanları semboller, zaman dilimleri ve volatilite arasında karşılaştırılabilir kılar.
+        </p>
+      </div>
+      <div class="card card-floor observe">
+        <div class="card-icon">🧊</div>
+        <h3>2. Dondurulmuş Çapalar</h3>
+        <p>
+          Strateji bir lookback penceresini tarar ve üç seviyeyi dondurur:
+          Tavan (en yüksek tepe), Taban (en düşük dip), Merkez (geometrik ortalama).
+          Fiyat hareket ederken bunlar sabit kalır — ölçüm için kararlı bir başlangıç noktası.
+        </p>
+      </div>
+      <div class="card card-pnu observe">
+        <div class="card-icon">📊</div>
+        <h3>3. Beş Üçgen × Dört Metrik</h3>
+        <p>
+          Dondurulmuş çapalardan mevcut bara beş üçgen inşa edilir.
+          Her biri açı, mesafe, alan ve ağırlık merkezi üretir — bar bar sürekli
+          gelişen 20 geometrik lens.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;" class="observe">
+      <a href="framework.html" class="btn btn-outline">Çerçevenin Derinliklerine →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Beş Üçgen ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label observe">Beş Bakış Açısı</div>
+    <h2 class="section-title observe">Her Üçgen Farklı Bir Hikaye Anlatır</h2>
+    <p class="section-desc observe">
+      Üç ana üçgen, fiyatın üst, orta ve alt referans seviyelerine göre nasıl hareket ettiğini izler.
+      İki pin üçgeni, mumun fitil davranışını izole eder — genellikle yapısal anlam taşıyan reddedilme kalıpları.
+    </p>
+
+    <div class="card-grid">
+      <div class="card card-ceil observe">
+        <div class="card-icon" style="background:rgba(239,83,80,0.12);">▲</div>
+        <h3 style="color:var(--ceil);">Tavan (HH → High)</h3>
+        <p>Piyasanın üst sınırının yapısal tavana göre nasıl davrandığını izler. Sıfıra doğru sıkışma, referansa yakınlığın sinyalidir.</p>
+      </div>
+      <div class="card card-center observe">
+        <div class="card-icon" style="background:rgba(0,229,255,0.12);">◆</div>
+        <h3 style="color:var(--center);">Merkez (Mid → Mid)</h3>
+        <p>Yönsel eğilimi ölçer — fiyatın dondurulmuş yapının üst yarısını mı alt yarısını mı tercih ettiğini. Oransal ağırlıklandırma için geometrik ortalama kullanır.</p>
+      </div>
+      <div class="card card-floor observe">
+        <div class="card-icon" style="background:rgba(38,166,154,0.12);">▼</div>
+        <h3 style="color:var(--floor);">Taban (LL → Low)</h3>
+        <p>Destek davranışını, alt sınıra yakın sıkışmayı veya yapısal dipten kademeli yükselişi izler.</p>
+      </div>
+      <div class="card card-pnu observe">
+        <div class="card-icon" style="background:rgba(255,152,0,0.12);">△</div>
+        <h3 style="color:var(--pin-up);">Pin Üst (HH → Fitil)</h3>
+        <p>Üst fitil reddini izole eder. Tavana yakın uzun bir üst gölge geometrik bir sıçrama üretir — üst bölgeden nicelleştirilmiş reddetme.</p>
+      </div>
+      <div class="card card-pnd observe">
+        <div class="card-icon" style="background:rgba(171,71,188,0.12);">▽</div>
+        <h3 style="color:var(--pin-dn);">Pin Alt (LL → Fitil)</h3>
+        <p>Alt fitil absorpsiyonunu yakalar. Dondurulmuş tabana göre mumların alt kısmındaki alım baskısını ölçer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 20 Lens Önizleme ── -->
+<section class="section" style="background: var(--bg-1);">
+  <div class="section-inner">
+    <div class="section-label observe">20 Geometrik Lens</div>
+    <h2 class="section-title observe">Ham Ölçümler. Yumuşatma Yok. Filtreleme Yok.</h2>
+    <p class="section-desc observe">
+      Her lens, osilatör panosunda değiştirilmemiş geometrik çıktıyı doğrudan çizer.
+      Gördüğünüz, üçgenin ICS çerçevesi içinde ürettiğinin ta kendisidir —
+      ölçüldüğü haliyle açılar, mesafeler, alanlar ve ağırlık merkezleri.
+    </p>
+
+    <div class="snapshot observe">
+      <a href="https://www.tradingview.com/x/tqj0DSrs/" target="_blank">
+        <img src="https://s3.tradingview.com/snapshots/t/tqj0DSrs.png" alt="20 lens osilatör panosu" loading="lazy">
+      </a>
+      <div class="snapshot-caption">
+        Dört metrik × beş üçgen = osilatör panosunda yirmi sürekli geometrik okuma.
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:32px;" class="observe">
+      <a href="lenses.html" class="btn btn-outline">Tüm 20 Lensi Keşfet →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Strateji Sistemi ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label observe">Gözlemden Eyleme</div>
+    <h2 class="section-title observe">20 Yapılandırılabilir Koşul Slotu</h2>
+    <p class="section-desc observe">
+      Her slot, beş koşul türü ve yedi taraf seçeneğiyle herhangi bir lensi izler.
+      Bir çoğunluk sistemi, sinyal oluşmadan önce kaç tanesinin uyması gerektiğini kontrol etmenizi sağlar —
+      müsamahakardan (herhangi biri) kısıtlayıcıya (hepsi uymalı).
+    </p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+      <div class="card observe">
+        <div class="stat-num" style="font-size:32px; margin-bottom:8px;">700</div>
+        <p style="font-size:14px;">Slot başına konfigürasyon<br><span style="color:var(--text-3);">20 değişken × 5 koşul × 7 taraf</span></p>
+      </div>
+      <div class="card observe">
+        <div class="stat-num" style="font-size:32px; margin-bottom:8px;">245K</div>
+        <p style="font-size:14px;">2 aktif slotla<br><span style="color:var(--text-3);">Yalnızca yapısal kombinasyonlar</span></p>
+      </div>
+      <div class="card observe">
+        <div class="stat-num" style="font-size:32px; margin-bottom:8px;">1,4T</div>
+        <p style="font-size:14px;">5 aktif slotla<br><span style="color:var(--text-3);">Eşik ayarından önce</span></p>
+      </div>
+      <div class="card observe">
+        <div class="stat-num" style="font-size:32px; margin-bottom:8px;">∞</div>
+        <p style="font-size:14px;">Sürekli eşikler<br><span style="color:var(--text-3);">Taban, tavan değil</span></p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;" class="observe">
+      <a href="strategy.html" class="btn btn-outline">Strateji Sistemini Öğren →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── YZ Köprüsü ── -->
+<section class="section" style="background: var(--bg-1);">
+  <div class="section-inner">
+    <div class="section-label observe">Köprü Olarak YZ</div>
+    <h2 class="section-title observe">Hiçbir İnsanın Manuel Keşfedemeyeceği Alanı Gezin</h2>
+    <p class="section-desc observe">
+      10<sup>39</sup> yapısal kombinasyonla, manuel keşif bir duvara çarpar.
+      TradingView'in YZ Chart Copilot'u grafiğinizi gerçek zamanlı okur ve
+      geometrinin ne gösterdiğini yorumlamanıza yardımcı olur — kombinasyonel aramayı
+      yönlendirilmiş bir sohbete dönüştürür.
+    </p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+      <div class="card observe">
+        <div class="card-icon" style="background:rgba(0,229,255,0.12);">🤖</div>
+        <h3>YZ Chart Copilot</h3>
+        <p>TradingView grafiklerinizle doğrudan tarayıcınızda çalışır. Lensleri etkinleştirin, Copilot'tan analiz etmesini isteyin — gerçek zamanlı etkileşimli keşif.</p>
+        <div style="margin-top:16px;">
+          <a href="https://www.tradingview.com/blog/en/tradingview-ai-chart-copilot-beta-57730/" target="_blank" class="btn btn-outline" style="font-size:13px; padding:8px 16px;">Copilot Hakkında →</a>
+        </div>
+      </div>
+      <div class="card observe">
+        <div class="card-icon" style="background:rgba(255,152,0,0.12);">📊</div>
+        <h3>CSV Dışa Aktarma</h3>
+        <p>Daha derin analiz için aktif lens okumalarını taşınabilir sayısal veri olarak dışa aktarın. Her etkin lens, zaman damgası ve fiyat verisinin yanında adlandırılmış bir sütun olarak görünür.</p>
+        <div style="margin-top:16px;">
+          <a href="ai.html" class="btn btn-outline" style="font-size:13px; padding:8px 16px;">YZ İş Akışının Tamamı →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section" style="text-align:center;">
+  <div class="section-inner">
+    <h2 class="section-title observe" style="max-width:600px; margin:0 auto 20px;">
+      Piyasaları Geometri ile Görmeye Hazır mısınız?
+    </h2>
+    <p class="section-desc observe" style="margin:0 auto 40px; text-align:center;">
+      72 saat ücretsiz deneme. Tüm özelliklere tam erişim. Kod düzenleme gereksiz.
+    </p>
+    <div class="observe" style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+      <a href="pricing.html" class="btn btn-primary">Erişim Sağla →</a>
+      <a href="https://www.tradingview.com/script/7VaVDKeE-Smart-Trader-Final-Episode-AI-Assisting-Geometric-Strategy/" target="_blank" class="btn btn-outline">TradingView'de Görüntüle</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Alt Bilgi ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html">Fiyatlandırma</a>
+      <a href="https://www.tradingview.com/u/ata_sabanci/" target="_blank">TradingView</a>
+      <a href="https://x.com/sabanci_ata" target="_blank">X (Twitter)</a>
+    </div>
+    <p class="footer-copy">
+      © 2026 ST-Fin, ata_sabanci. Yatırım tavsiyesi değildir. Gözlemleyin. Karar verin. Sonuç sizindir.
+    </p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

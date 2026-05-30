@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erişim — ST-Fin Geometrik Strateji</title>
+  <meta name="description" content="72 saatlik ücretsiz denemeyle başlayın. Aylık ve yıllık planlar mevcuttur. Tüm 20 geometrik lense ve strateji sistemine tam erişim.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .region-tabs { display:flex; gap:0; margin-bottom:32px; justify-content:center; }
+    .region-tab {
+      font-family:var(--font-display); font-size:14px; font-weight:600;
+      padding:12px 28px; border:1px solid var(--border); cursor:pointer;
+      background:transparent; color:var(--text-3); transition:all .2s;
+    }
+    .region-tab:first-child { border-radius:10px 0 0 10px; }
+    .region-tab:last-child { border-radius:0 10px 10px 0; }
+    .region-tab.active {
+      background:rgba(0,229,255,0.1); color:var(--center); border-color:var(--center);
+    }
+    .region-content { display:none; }
+    .region-content.active { display:block; }
+    .paypal-box {
+      background:var(--bg-card); border:1px solid var(--border); border-radius:20px;
+      padding:48px 40px; text-align:center; max-width:500px; margin:0 auto;
+    }
+    .trial-banner {
+      background:linear-gradient(135deg, rgba(0,229,255,0.08), rgba(38,166,154,0.08));
+      border:1px solid rgba(0,229,255,0.15); border-radius:16px;
+      padding:32px; text-align:center; margin-bottom:48px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="logo.webp" alt="Smart Trader AI"></a>
+    <div class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html" class="nav-cta">Erişim</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menü">☰</button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="framework.html">Çerçeve</a>
+  <a href="lenses.html">20 Lens</a>
+  <a href="strategy.html">Strateji</a>
+  <a href="ai.html">YZ Entegrasyonu</a>
+  <a href="pricing.html">Erişim</a>
+</div>
+
+<!-- ── Başlık ── -->
+<header class="page-header" style="text-align:center;">
+  <div class="page-header-inner">
+    <div class="section-label fade-up" style="text-align:center;">Erişim</div>
+    <h1 class="section-title fade-up d1" style="font-size:clamp(32px,5vw,52px); text-align:center;">ST-Fin'e Erişim Sağlayın</h1>
+    <p class="section-desc fade-up d2" style="text-align:center; margin:0 auto 20px;">
+      Tüm özelliklere tam erişim. 20 geometrik lensin tamamı. Kod düzenleme gereksiz.
+    </p>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- ── Deneme Afişi ── -->
+<section class="section" style="padding-top:48px; padding-bottom:0;">
+  <div class="section-inner">
+    <div class="trial-banner fade-up">
+      <div style="font-family:var(--font-display); font-size:14px; color:var(--center); margin-bottom:8px;">ÜCRETSİZ DENEME</div>
+      <h2 style="font-family:var(--font-display); font-size:28px; font-weight:700; margin-bottom:12px;">72 Saat. Tam Erişim. Taahhüt Yok.</h2>
+      <p style="color:var(--text-2); max-width:500px; margin:0 auto 20px;">
+        Denemenizi etkinleştirmek için TradingView'den doğrudan mesaj gönderin.
+        Erişim, talebinizden birkaç saat içinde manuel olarak etkinleştirilir.
+      </p>
+      <a href="https://www.tradingview.com/u/ata_sabanci/" target="_blank" class="btn btn-primary">TradingView'den Mesaj Gönder →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Fiyatlandırma ── -->
+<section class="section">
+  <div class="section-inner">
+
+    <!-- Bölge Seçici -->
+    <div class="region-tabs observe" id="region-selector">
+      <button class="region-tab active" data-region="turkey" onclick="switchRegion('turkey')">🇹🇷 Türkiye (Shopier)</button>
+      <button class="region-tab" data-region="global" onclick="switchRegion('global')">🌍 Uluslararası (PayPal)</button>
+    </div>
+
+    <!-- Türkiye — Shopier -->
+    <div class="region-content active" id="region-turkey">
+      <div class="pricing-grid">
+        <div class="price-card observe">
+          <div class="price-name">Aylık</div>
+          <div class="price-amount" style="font-size:36px;">Aylık Plan</div>
+          <div class="price-period">Shopier üzerinden aylık faturalandırılır</div>
+          <ul class="price-features">
+            <li>20 geometrik lensin tamamı</li>
+            <li>20 yapılandırılabilir koşul slotu</li>
+            <li>Çoğunluk tabanlı sinyal mantığı</li>
+            <li>Zarar Durdur / Kâr Al / Takip Eden Stop</li>
+            <li>Detaylı alarm sistemi</li>
+            <li>Grafik katmanı görselleştirmesi</li>
+            <li>Tüm aktif lensler için CSV dışa aktarma</li>
+          </ul>
+          <a href="https://www.shopier.com/ata_sabanci/47617968" target="_blank" class="btn btn-outline" style="width:100%; justify-content:center;">Aylık Abone Ol →</a>
+        </div>
+
+        <div class="price-card featured observe">
+          <div class="price-name">Yıllık</div>
+          <div class="price-amount" style="font-size:36px;">Yıllık Plan</div>
+          <div class="price-period">Shopier üzerinden yıllık faturalandırılır — Daha fazla tasarruf</div>
+          <ul class="price-features">
+            <li>Aylıktaki her şey</li>
+            <li>Öncelikli destek</li>
+            <li>Güncellemelere erken erişim</li>
+            <li>Aylığa göre önemli tasarruf</li>
+          </ul>
+          <a href="https://www.shopier.com/ata_sabanci/47618119" target="_blank" class="btn btn-primary" style="width:100%; justify-content:center;">Yıllık Abone Ol →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Uluslararası — PayPal -->
+    <div class="region-content" id="region-global">
+      <div class="paypal-box observe">
+        <div style="font-size:48px; margin-bottom:16px;">🌍</div>
+        <h3 style="font-family:var(--font-display); font-size:22px; margin-bottom:12px;">PayPal ile Uluslararası Ödeme</h3>
+        <p style="color:var(--text-2); margin-bottom:24px;">
+          Türkiye dışındaki kullanıcılar için ödemeler PayPal üzerinden kabul edilmektedir.
+          Ödemenizi ve TradingView kullanıcı adınızı şu adrese gönderin:
+        </p>
+        <div style="background:var(--bg-3); border-radius:10px; padding:16px 24px; margin-bottom:24px;">
+          <span style="font-family:var(--font-display); font-size:16px; color:var(--center);">ata.sabanci@outlook.com</span>
+        </div>
+        <p style="color:var(--text-3); font-size:14px; margin-bottom:24px;">
+          Hesabınız için erişimin etkinleştirilebilmesi için PayPal notuna TradingView kullanıcı adınızı ekleyin.
+        </p>
+        <a href="https://www.tradingview.com/u/ata_sabanci/" target="_blank" class="btn btn-outline" style="margin-top:8px;">Veya TradingView'den Mesaj Gönderin</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Neler Dahil ── -->
+<section class="section" style="background:var(--bg-1);">
+  <div class="section-inner">
+    <div class="section-label observe" style="text-align:center;">Dahil</div>
+    <h2 class="section-title observe" style="text-align:center;">Aboneliğinize Dahil Her Şey</h2>
+
+    <div class="card-grid observe" style="margin-top:40px;">
+      <div class="card card-ceil">
+        <div class="card-icon">📐</div>
+        <h3>ICS Çerçevesi</h3>
+        <p>Yang-Zhang volatilite normalizasyonlu tam beş üçgenli ICS motoru. Açılar, mesafeler, alanlar ve ağırlık merkezleri — 20 lensin tamamı.</p>
+      </div>
+      <div class="card card-center">
+        <div class="card-icon">⚡</div>
+        <h3>20 Koşul Slotu</h3>
+        <p>Her slot, 5 koşul türü ve 7 taraf seçeneğiyle herhangi bir lensi izler. Tam esneklikle çoğunluk tabanlı sinyal mantığı.</p>
+      </div>
+      <div class="card card-floor">
+        <div class="card-icon">🛡️</div>
+        <h3>Pozisyon Yönetimi</h3>
+        <p>Sabit zarar durdur, sabit kâr al ve takip eden stop — hepsi bağımsız, hepsi birleştirilebilir. Otomatik koruyucu seçimli birleşik çıkış mantığı.</p>
+      </div>
+      <div class="card card-pnu">
+        <div class="card-icon">🔔</div>
+        <h3>Alarm Sistemi</h3>
+        <p>Long/Short giriş ve çıkış için ayrı alarmlar. Her mesaj çoğunluk sonucu, slot değerleri ve zarar durdur/kâr al seviyelerini içerir.</p>
+      </div>
+      <div class="card card-pnd">
+        <div class="card-icon">🎨</div>
+        <h3>Grafik Katmanı</h3>
+        <p>Linefill'li görsel üçgen katmanları, çapa seviye çizgileri ve fiyat etiketleri. Tamamen görseldir — hesaplamaları asla etkilemez.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,255,255,0.06);">📊</div>
+        <h3>CSV Dışa Aktarma</h3>
+        <p>Tüm aktif lens okumaları harici analiz için adlandırılmış sütunlar olarak dışa aktarılabilir. Yalnızca ihtiyacınız olan lensleri etkinleştirin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SSS ── -->
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-title observe" style="text-align:center;">Sıkça Sorulan Sorular</h2>
+
+    <div class="accordion observe" style="max-width:700px; margin:40px auto 0;">
+      <div class="accordion-item">
+        <button class="accordion-header">
+          Erişimimi nasıl etkinleştiririm?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Ödeme sonrası TradingView kullanıcı adınızı TradingView'den DM ile gönderin veya PayPal notunuza ekleyin. Erişim birkaç saat içinde manuel olarak etkinleştirilir.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          Kod düzenlemem gerekiyor mu?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Hayır. Her parametre — 20 slotun tamamı, koşullar, eşikler, taraflar, pozisyon yönetimi ve alarmlar — TradingView'deki stratejinin ayarlar panelinden erişilebilir. Sıfır kod düzenleme gerektirir.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          Hangi semboller ve zaman dilimlerinde çalışır?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            ST-Fin, TradingView'de mevcut herhangi bir sembol ve zaman diliminde çalışır. ICS normalizasyonu, geometrik okumaları farklı piyasalar ve zaman dilimleri arasında daha karşılaştırılabilir kılar.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          Bu yatırım tavsiyesi midir?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Hayır. ST-Fin bir ölçüm aracıdır, tahmin motoru değil. Size ne yapacağınızı söylemez. Ölçer — sonra kenara çekilir. Yaptığınız gözlemler, oluşturduğunuz konfigürasyonlar ve aldığınız işlem kararları tamamen size aittir.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          AI Chart Copilot'u ST-Fin ile kullanabilir miyim?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Evet. TradingView'in AI Chart Copilot'u (ücretsiz halka açık beta), ST-Fin'in çıktısı dahil grafiğinizi okur. Chrome eklentisini yükleyin, ST-Fin'i grafiğinize uygulayın ve Copilot'tan aktif lensleri analiz etmesini isteyin.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          Ücretsiz deneme nedir?
+          <span class="arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            Tüm özelliklere tam erişimli 72 saatlik deneme. Ön ödeme gerekmez. Etkinleştirmek için TradingView'den DM gönderin.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Son CTA ── -->
+<section class="section" style="text-align:center; background:var(--bg-1);">
+  <div class="section-inner">
+    <h2 class="section-title observe">Piyasaları Geometri ile Ölçmeye Başlayın</h2>
+    <p class="section-desc observe" style="text-align:center; margin:0 auto 32px;">
+      72 saat ücretsiz deneme. Tam erişim. Kod düzenleme gereksiz.
+    </p>
+    <div class="observe" style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+      <a href="https://www.tradingview.com/u/ata_sabanci/" target="_blank" class="btn btn-primary">Ücretsiz Denemeyi Başlat →</a>
+      <a href="https://www.tradingview.com/script/7VaVDKeE-Smart-Trader-Final-Episode-AI-Assisting-Geometric-Strategy/" target="_blank" class="btn btn-outline">TradingView'de Görüntüle</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Alt Bilgi ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="framework.html">Çerçeve</a>
+      <a href="lenses.html">20 Lens</a>
+      <a href="strategy.html">Strateji</a>
+      <a href="ai.html">YZ Entegrasyonu</a>
+      <a href="pricing.html">Fiyatlandırma</a>
+      <a href="https://www.tradingview.com/u/ata_sabanci/" target="_blank">TradingView</a>
+      <a href="https://x.com/sabanci_ata" target="_blank">X (Twitter)</a>
+    </div>
+    <p class="footer-copy">© 2026 ST-Fin, ata_sabanci. Yatırım tavsiyesi değildir. Gözlemleyin. Karar verin. Sonuç sizindir.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function switchRegion(region) {
+  document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.region-content').forEach(c => c.classList.remove('active'));
+  document.querySelector('[data-region="' + region + '"]').classList.add('active');
+  document.getElementById('region-' + region).classList.add('active');
+}
+</script>
+</body>
+</html>
